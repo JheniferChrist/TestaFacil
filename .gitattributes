@@ -1,0 +1,9 @@
+# Padroniza o fim de linha dos arquivos de texto no repositório (LF)
+* text=auto
+*.java text
+*.sql text
+*.xml text
+*.md text
+*.png binary
+*.jar binary
+*.mwb binary
