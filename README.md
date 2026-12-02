@@ -86,6 +86,11 @@ Arquitetura **MVC com DAO**: `model` (entidades), `controller` (regras de negóc
 - Senhas guardadas com hash SHA-256.
 - Telas em português, com mensagens de erro que dizem o que corrigir, atalhos de teclado e cores com contraste adequado (WCAG AA).
 
+## Protótipo das telas (Figma)
+
+- Arquivo de design: https://www.figma.com/design/7oiCF6bzysdaDlFfcmWRrt
+- Protótipo navegável: https://www.figma.com/proto/7oiCF6bzysdaDlFfcmWRrt?node-id=9-2&starting-point-node-id=9%3A2
+
 ## Banco de dados
 
 ![Diagrama do banco de dados](banco/diagrama_testafacil.png)
