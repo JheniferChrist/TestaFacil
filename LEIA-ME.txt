@@ -1,0 +1,59 @@
+PROJETO INTEGRADOR - ETAPA 4 - LÓGICA DO PROGRAMA E ACESSO A DADOS
+Sistema: TestaFácil - gestão de casos de teste e bugs
+Java 17 + Swing (NetBeans) + MySQL 8 (JDBC, mysql-connector-j 8.4.0 na pasta lib)
+Aluna: Jhenifer Christ Souza
+
+1. PREPARAR O BANCO (MySQL Workbench, conectado como root)
+   a) File > Open SQL Script > banco/01_criar_banco.sql > Execute (ícone do raio).
+      Cria o banco db_testafacil, as 6 tabelas, a view vw_ultima_execucao e o usuário
+      da aplicação (testafacil / testafacil123, só com permissão de ler e gravar dados).
+   b) File > Open SQL Script > banco/02_dados_iniciais.sql > Execute.
+      Povoa o banco com usuários, projetos, casos de teste, execuções, bugs e histórico.
+   Para voltar os dados ao estado inicial, basta rodar os dois scripts de novo.
+   O MySQL deve estar em localhost:3306 (configuração em testafacil.dao.ConexaoBD).
+
+2. EXECUTAR
+   No NetBeans: File > Open Project > pasta TestaFacil > Run Project (F6).
+   Se o banco não estiver pronto, o programa avisa o que fazer antes de abrir o login.
+
+3. USUÁRIOS (e-mail / senha)
+   ana@testafacil.com      / admin789  Administrador  (Painel, Projetos, Casos, Bugs, Usuários)
+   jhenifer@testafacil.com / qa1234    Analista de QA (Painel, Casos, Executar Teste, Bugs)
+   marcos@testafacil.com   / qa5678    Analista de QA
+   luana@testafacil.com    / dev456    Desenvolvedor  (Painel, Casos só leitura, Bugs)
+   rafael@testafacil.com   / dev123    Desenvolvedor
+   carlos@testafacil.com   / dev789    Desenvolvedor inativo: o login é recusado
+
+4. BANCO DE DADOS
+   usuario      pessoas que acessam o sistema (senha em hash SHA-256, e-mail único)
+   projeto      sistemas testados (nome único; inativado em vez de excluído)
+   caso_teste   casos de teste (código CT-001 sequencial por projeto)
+   execucao     cada execução de um caso (resultado, observação, data/hora, bug ligado)
+   bug          defeitos (status, prioridade, relator, responsável, execução de origem)
+   evento_bug   histórico de cada bug (mudanças de status e de responsável)
+   vw_ultima_execucao  view com a última execução de cada caso (Painel e listas)
+   Modelo no MySQL Workbench: banco/modelo_testafacil.mwb (abrir em File > Open Model)
+   Diagrama em imagem:        banco/diagrama_testafacil.png
+
+5. O QUE GRAVA NO BANCO
+   - Login confere e-mail e hash da senha na tabela usuario.
+   - Cadastro, edição e inativação de usuários, projetos e casos de teste.
+   - Executar Teste grava a execução e, na mesma transação, abre, liga, fecha ou reabre o bug
+     e registra o histórico (se algo falhar, nada é gravado: commit/rollback).
+   - Atribuir responsável, assumir, iniciar correção e marcar resolvido gravam o bug e o histórico.
+   - Painel, listas, contagens e filtros são consultas SQL (JOIN, GROUP BY, view).
+
+6. ROTEIRO SUGERIDO (cerca de 3 minutos)
+   1) Entre como jhenifer. Em Executar Teste, escolha CT-007: o aviso diz que o BUG-2 aguarda reteste.
+   2) Marque Falhou (Alt+F), escreva a observação e registre (Ctrl+Enter): o BUG-2 é reaberto.
+   3) Saia (Ctrl+Q) e entre como luana: em Bugs, inicie a correção e marque como resolvido.
+   4) Entre de novo como jhenifer e refaça o CT-007 com Passou: o bug é fechado.
+   5) Feche e abra o programa: tudo continua lá, porque está gravado no MySQL.
+
+7. ORGANIZAÇÃO DO CÓDIGO (MVC + DAO)
+   testafacil.model        entidades e enums
+   testafacil.controller   regras de negócio RN01 a RN09, validação por campo e transações
+   testafacil.dao          acesso ao MySQL (um DAO por tabela, ConexaoBD, Mapeamento)
+   testafacil.view         telas Swing
+   testafacil.view.componentes  componentes visuais do guia de interface
+   banco/                  scripts SQL (estrutura e dados iniciais)
